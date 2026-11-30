@@ -1,15 +1,25 @@
-#ifndef SECURE_H
-#define SECURE_H
+// ============================================================
+// secure.h — заголовочный файл безопасного меню (Secure Boot)
+// secure.h — header file for secure boot menu
+// ============================================================
 
+#ifndef SECURE_H // Защита от повторного включения | Include guard
+#define SECURE_H // Определяем макрос-страж | Define guard macro
+
+// Для совместимости с C++ | For C++ compatibility
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-// Объявление функции безопасного меню
+// ------------------------------------------------------------
+// runSecureMenu — запустить меню безопасной загрузки
+// runSecureMenu — launch secure boot menu
+// ------------------------------------------------------------
 void runSecureMenu(void);
 
+// Закрываем блок extern "C" | Close extern "C" block
 #ifdef __cplusplus
 }
 #endif
 
-#endif // SECURE_H
+#endif // Конец include guard | End of include guard
