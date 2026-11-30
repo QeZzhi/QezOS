@@ -1,6 +1,7 @@
 #include "display.h"
 #include <string.h>
 #include "m5_shim/m5_shim.h"
+#include "core/inc/GraphicsCore.h"
 
 // Вспомогательная функция для красивого заголовка
 static void drawBigTitle(const char* title) {
@@ -83,6 +84,6 @@ void printCentered(const char* text, uint16_t color) {
 }
 
 void clear(void) {
-    qz_canvas_clear(TFT_BLACK);
+    gfx_clear(TFT_BLACK);
     qz_canvas_push();
 }

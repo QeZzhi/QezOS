@@ -7,7 +7,7 @@
 void setup() {
     pinMode(POWER_HOLD_PIN, OUTPUT);
     digitalWrite(POWER_HOLD_PIN, HIGH);
-    delay(100); 
+    qz_delay(100); 
     
     qz_m5_begin();
     qz_m5_set_rotation(3);
@@ -19,5 +19,5 @@ void setup() {
 
 void loop() {
     qz_m5_update();
-    delay(10);
+    qz_delay(10);
 }

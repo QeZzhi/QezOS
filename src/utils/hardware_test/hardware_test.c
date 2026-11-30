@@ -1,11 +1,17 @@
 #include "hardware_test.h"
 #include "m5_shim/m5_shim.h"
-#include "drivers/display.h"
-#include "drivers/buttons.h"
+#include "drivers/display/display.h"
+#include "drivers/buttons/buttons.h"
 #include "core/inc/asm_graphics.h"
-#include "os/advanced.h"
+#include "os/advanced/advanced.h"
 #include "stdbool.h"
 #include <stdarg.h>
+
+// ИСПРАВЛЕНИЕ: Прототипы функций, чтобы компилятор не ругался (implicit declaration)
+static void testScreen(void);
+static void testButtons(void);
+static void testSound(void);
+static void testMemory(void);
 
 void runHardwareTest() {
     testScreen();
@@ -19,7 +25,7 @@ void runHardwareTest() {
     qz_lcd_println("Hardware Test");
     qz_lcd_set_cursor(10, 80);
     qz_lcd_println("COMPLETE!");
-    delay(1000);
+    qz_delay(1000);
     
     runAdvancedOptionsMenu();
 }
@@ -72,10 +78,10 @@ void testButtons() {
             qz_lcd_println("B: OK");
         }
         
-        delay(50);
+        qz_delay(50);
     }
     
-    delay(1000);
+    qz_delay(1000);
 }
 
 void testSound() {
@@ -86,11 +92,11 @@ void testSound() {
     qz_lcd_set_cursor(10, 60);
     qz_lcd_println("Playing beep...");
     qz_speaker_tone(1000, 200);
-    delay(500);
+    qz_delay(500);
     qz_speaker_tone(2000, 200);
-    delay(500);
+    qz_delay(500);
     qz_speaker_stop();
-    delay(500);
+    qz_delay(500);
 }
 
 void testMemory() {
@@ -104,7 +110,7 @@ void testMemory() {
     qz_lcd_set_cursor(10, 90);
     qz_lcd_printf("Free RAM: %d KB\n", qz_esp_getFreeHeap() / 1024);
     qz_lcd_set_cursor(10, 120);
-    qz_lcd_printf("Flash: %d MB\n", qz_esp_getFreeHeap() / 1024 / 1024);
+    qz_lcd_printf("Flash: %d MB\n", qz_esp_getFlashChipSize() / 1024 / 1024);
     
-    delay(3000);
+    qz_delay(3000);
 }

@@ -1,10 +1,10 @@
 #include "advanced.h"
-#include "drivers/display.h"
-#include "drivers/buttons.h"
+#include "drivers/display/display.h"
+#include "drivers/buttons/buttons.h"
 #include "m5_shim/m5_shim.h"
-#include "utils/system_info.h"
-#include "utils/hardware_test.h"
-#include "utils/reset.h"
+#include "utils/system_info/system_info.h"
+#include "utils/hardware_test/hardware_test.h"
+#include "utils/reset/reset.h"
 
 void runAdvancedOptionsMenu(void) {
     const char* options[] = {

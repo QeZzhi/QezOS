@@ -1,7 +1,7 @@
 #include "reset.h"
 #include "m5_shim/m5_shim.h"
-#include "drivers/display.h"
-#include "drivers/buttons.h"
+#include "drivers/display/display.h"
+#include "drivers/buttons/buttons.h"
 #include "core/inc/asm_graphics.h"
 #include "stdbool.h"
 
@@ -27,7 +27,7 @@ void resetSettings() {
             qz_lcd_set_text_color(TFT_GREEN);
             qz_lcd_set_cursor(10, 80);
             qz_lcd_println("Resetting");
-            delay(1000);
+            qz_delay(1000);
             
             qz_esp_restart();
         }
@@ -35,6 +35,6 @@ void resetSettings() {
             return;
         }
         
-        delay(100);
+        qz_delay(100);
     }
 }

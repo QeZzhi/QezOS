@@ -1,8 +1,8 @@
 #include <stdio.h>
 #include "bootloader.h"
-#include "drivers/display.h"
-#include "drivers/buttons.h"
-#include "os/os.h" 
+#include "drivers/display/display.h"
+#include "drivers/buttons/buttons.h"
+#include "os/os/os.h" 
 #include "m5_shim/m5_shim.h"
 
 

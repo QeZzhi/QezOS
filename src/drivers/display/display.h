@@ -2,7 +2,7 @@
 #define DISPLAY_H
 
 #include <stdint.h>
-#include "m5_shim/m5_shim.h"
+#include "../m5_shim/m5_shim.h"
 
 #ifdef __cplusplus
 extern "C" {

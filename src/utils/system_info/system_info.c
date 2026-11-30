@@ -1,7 +1,7 @@
 #include "system_info.h"
 #include "m5_shim/m5_shim.h"
-#include "drivers/display.h"
-#include "drivers/buttons.h"
+#include "drivers/display/display.h"
+#include "drivers/buttons/buttons.h"
 #include "core/inc/asm_graphics.h"
 #include "stdbool.h"
 void showSystemInfo() {
@@ -34,6 +34,6 @@ void showSystemInfo() {
         if (btn == BUTTON_B) {
             return;
         }
-        delay(100);
+        qz_delay(100);
     }
 }

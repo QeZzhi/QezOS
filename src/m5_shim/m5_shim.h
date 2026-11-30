@@ -61,6 +61,11 @@ void qz_speaker_stop(void);
 
 int qz_btn_a_isPressed(void);
 int qz_btn_a_wasReleased(void);
+
+
+extern uint16_t* qz_framebuffer;
+uint16_t* qz_get_framebuffer(void);
+
 #ifdef __cplusplus
 }
 #endif

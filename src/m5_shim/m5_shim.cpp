@@ -8,6 +8,9 @@
 static M5Canvas canvas(&M5.Lcd);
 static bool canvas_ready = false;
 
+// ИСПРАВЛЕНИЕ: Убран extern "C" для переменной с инициализатором
+uint16_t* qz_framebuffer = nullptr;
+
 extern "C" void qz_m5_begin(void) { auto cfg = M5.config(); M5.begin(cfg); }
 extern "C" void qz_m5_update(void) { M5.update(); }
 extern "C" void qz_delay(uint32_t ms) { vTaskDelay(pdMS_TO_TICKS(ms)); }
@@ -39,9 +42,15 @@ extern "C" void qz_canvas_init(void) {
     canvas.createSprite(240, 135); 
     canvas.setTextWrap(true);
     canvas_ready = true;
+    qz_framebuffer = (uint16_t*)canvas.getBuffer(); 
 }
+
+extern "C" uint16_t* qz_get_framebuffer(void) {
+    return qz_framebuffer;
+}
+
 extern "C" void qz_canvas_set_font_mono(void) {
-    if (canvas_ready) canvas.setFont(&fonts::Font0); // Font0 — это моноширинный шрифт
+    if (canvas_ready) canvas.setFont(&fonts::Font0);
 }
 extern "C" void qz_canvas_clear(uint16_t color) { if (canvas_ready) canvas.fillSprite(color); }
 extern "C" void qz_canvas_set_text_color(uint16_t color) { if (canvas_ready) canvas.setTextColor(color); }
@@ -59,6 +68,7 @@ extern "C" void qz_canvas_printf(const char* format, ...) {
     va_end(args);
     canvas.print(buffer);
 }
+
 // Кнопки
 extern "C" int qz_btn_a_wasPressed(void) { return M5.BtnA.wasPressed() ? 1 : 0; }
 extern "C" int qz_btn_b_wasPressed(void) { return M5.BtnB.wasPressed() ? 1 : 0; }
