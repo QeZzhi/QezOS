@@ -6,7 +6,6 @@
 #include "display.h"                    // Свой заголовок | Own header
 #include <string.h>                     // Для strlen | For strlen
 #include "m5_shim/m5_shim.h"            // Для qz_canvas_*, TFT_* | For qz_canvas_*, TFT_*
-#include "core/inc/GraphicsCore.h"      // Для gfx_clear | For gfx_clear
 
 // ------------------------------------------------------------
 // drawBigTitle — вспомогательная функция для красивого заголовка
@@ -115,6 +114,6 @@ void printCentered(const char* text, uint16_t color) {
 // clear — clear screen
 // ------------------------------------------------------------
 void clear(void) {
-    gfx_clear(TFT_BLACK);                // Очищаем через GraphicsCore (ассемблер) | Clear via GraphicsCore (assembly)
+    qz_canvas_clear(TFT_BLACK);          // Очищаем Canvas черным цветом | Clear Canvas with black
     qz_canvas_push();                    // Отправляем на экран | Push to screen
 }

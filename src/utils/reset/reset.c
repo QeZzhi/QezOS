@@ -7,7 +7,6 @@
 #include "m5_shim/m5_shim.h"                // Для qz_*, TFT_* | For qz_*, TFT_*
 #include "drivers/display/display.h"        // Для clear() | For clear()
 #include "drivers/buttons/buttons.h"        // Для getButtonPress, BUTTON_* | For getButtonPress, BUTTON_*
-#include "core/inc/asm_graphics.h"          // Для gfx_* (ассемблер) | For gfx_* (assembly)
 #include "stdbool.h"                        // Для bool, true | For bool, true
 
 // ------------------------------------------------------------
