@@ -1,3 +1,9 @@
+/*
+ * Copyright (c) 2026 Emir (QeZzhi) - Qez Project
+ * File: settings.c
+ * Created: 2026-12-01 21:41
+ */
+
 // ============================================================
 // hardware_test.c — тест аппаратного обеспечения (экран, кнопки, звук, память)
 // hardware_test.c — hardware test (screen, buttons, sound, memory)

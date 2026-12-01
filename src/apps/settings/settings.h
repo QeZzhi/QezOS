@@ -1,3 +1,9 @@
+/*
+ * Copyright (c) 2026 Emir (QeZzhi) - Qez Project
+ * File: settings.c
+ * Created: 2026-12-01 21:41
+ */
+
 #ifndef BOOTLOADER_H // Защита от повторного включения | Include guard
 #define BOOTLOADER_H // Определяем макрос-страж | Define guard macro
 

@@ -1,3 +1,9 @@
+/*
+ * Copyright (c) 2026 Emir (QeZzhi) - Qez Project
+ * File: settings.c
+ * Created: 2026-12-01 21:41
+ */
+
 // ============================================================
 // main.cpp — точка входа в QezOS
 // main.cpp — QezOS entry point

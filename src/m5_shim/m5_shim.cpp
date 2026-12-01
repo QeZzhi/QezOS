@@ -1,3 +1,9 @@
+/*
+ * Copyright (c) 2026 Emir (QeZzhi) - Qez Project
+ * File: settings.c
+ * Created: 2026-12-01 21:41
+ */
+
 // ============================================================
 // m5_shim.cpp — слой абстракции между C-кодом и M5Unified (C++)
 // m5_shim.cpp — abstraction layer between C code and M5Unified (C++)

@@ -1,3 +1,9 @@
+/*
+ * Copyright (c) 2026 Emir (QeZzhi) - Qez Project
+ * File: settings.c
+ * Created: 2026-12-01 21:41
+ */
+
 // ============================================================
 // bootloader.c — загрузчик и меню загрузки QezOS
 // bootloader.c — QezOS bootloader and boot menu

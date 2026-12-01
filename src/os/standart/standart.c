@@ -1,3 +1,9 @@
+/*
+ * Copyright (c) 2026 Emir (QeZzhi) - Qez Project
+ * File: settings.c
+ * Created: 2026-12-01 21:41
+ */
+
 // ============================================================
 // standart.c — стандартное меню приложений (Apps Menu)
 // standart.c — standard applications menu (Apps Menu)

@@ -1,3 +1,9 @@
+/*
+ * Copyright (c) 2026 Emir (QeZzhi) - Qez Project
+ * File: settings.c
+ * Created: 2026-12-01 21:41
+ */
+
 #include "m5_shim/m5_shim.h"
 #include "drivers/display/display.h"
 #include "drivers/buttons/buttons.h"
