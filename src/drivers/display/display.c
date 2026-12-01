@@ -14,31 +14,36 @@
 // Draws large text at the top of the screen with automatic size selection
 // ------------------------------------------------------------
 static void drawBigTitle(const char* title) {
-    qz_canvas_set_text_color(TFT_CYAN);  // Голубой цвет текста | Cyan text color
-    qz_canvas_set_text_size(3);          // Большой шрифт | Large font
-    
-    // Примерное центрирование (зависит от длины строки)
-    // Approximate centering (depends on string length)
-    // Для 240px ширины, если шрифт 3 (~18px на символ), 
-    // "QezOS" (5 символов) = 90px. X = (240-90)/2 = 75.
-    // For 240px width, if font 3 (~18px per char), 
-    // "QezOS" (5 chars) = 90px. X = (240-90)/2 = 75.
-    // Для длинных строк (например, "Advanced Options Boot") лучше поставить X=10 или 20, 
-    // либо уменьшить шрифт до 2.
-    // For long strings (e.g. "Advanced Options Boot") it's better to set X=10 or 20,
-    // or reduce font to 2.
-    
-    if (strlen(title) < 10) {            // Если заголовок короткий | If title is short
-        qz_canvas_set_cursor(80, 5);     // Центрируем (примерно) | Center (approximately)
-    } else {                             // Если длинный | If long
-        qz_canvas_set_text_size(2);      // Для длинных заголовков шрифт поменьше | Smaller font for long titles
-        qz_canvas_set_cursor(20, 10);    // Сдвигаем влево | Shift left
+    int len = strlen(title);
+    int font_size = 2;      // Базовый шрифт (средний) | Base font (medium)
+    int char_width = 12;    // Примерная ширина символа для шрифта 2 | Approx char width for font 2
+    int x_pos;
+
+    // Если строка короткая (5 символов и меньше), делаем шрифт больше
+    // If string is short (5 chars or less), make font bigger
+    if (len <= 5) {
+        font_size = 3;
+        char_width = 18;    // Ширина символа для шрифта 3 | Char width for font 3
     }
+
+    qz_canvas_set_text_color(TFT_CYAN);
+    qz_canvas_set_text_size(font_size);
+
+    // Считаем ширину текста | Calculate text width
+    int text_width = len * char_width;
+
+    // Центрируем по горизонтали: X = (240 - text_width) / 2
+    // Center horizontally: X = (240 - text_width) / 2
+    x_pos = (240 - text_width) / 2;
+    if (x_pos < 0) x_pos = 0; // Защита от выхода за левый край | Protection from going off left edge
+
+    // Фиксированный Y=5, чтобы заголовок не прыгал по вертикали
+    // Fixed Y=5 so the title doesn't jump vertically
+    qz_canvas_set_cursor(x_pos, 5); 
     
     qz_canvas_println(title);            // Печатаем заголовок | Print title
     qz_canvas_set_text_size(1);          // Возвращаем нормальный шрифт | Return to normal font
 }
-
 // ------------------------------------------------------------
 // drawBootMenu — отрисовка главного меню загрузки
 // drawBootMenu — render main boot menu
@@ -48,17 +53,24 @@ void drawBootMenu(const char* options[], int selected, int count) {
     
     drawBigTitle("QezOS");               // Рисуем заголовок "QezOS" | Draw title "QezOS"
     
-    for (int i = 0; i < count; i++) {    // Проходим по всем пунктам | Loop through all items
-        qz_canvas_set_cursor(20, 45 + (i * 20)); // Позиция: X=20, Y=45+20*i | Position: X=20, Y=45+20*i
-        if (i == selected) {             // Если пункт выбран | If item is selected
-            qz_canvas_set_text_color(TFT_CYAN); // Голубой цвет | Cyan color
-            qz_canvas_print("> ");       // Рисуем стрелку | Draw arrow
-        } else {                         // Если не выбран | If not selected
-            qz_canvas_set_text_color(TFT_WHITE); // Белый цвет | White color
-            qz_canvas_print("  ");       // Пробелы для выравнивания | Spaces for alignment
-        }
-        qz_canvas_println(options[i]);   // Печатаем текст пункта | Print item text
+    for (int i = 0; i < count; i++) {    
+    int text_x = 20;                  
+    int text_y = 45 + (i * 20);       
+    
+    qz_canvas_set_cursor(text_x, text_y); 
+    
+    if (i == selected) {
+        qz_canvas_set_text_color(TFT_CYAN); 
+        qz_canvas_print("  "); // Просто пробелы вместо стрелки (чтобы текст не смещался)
+        
+        // Рисуем рамку вокруг выбранного пункта
+        qz_canvas_draw_rect(15, text_y - 3, 210, 18, TFT_CYAN);
+    } else {
+        qz_canvas_set_text_color(TFT_WHITE); 
+        qz_canvas_print("  "); // Пробелы для выравнивания
     }
+    qz_canvas_println(options[i]);
+}
     
     // Обводка | Border
     qz_canvas_draw_rect(0, 0, 240, 135, TFT_CYAN);  // Внешняя рамка | Outer border
@@ -76,17 +88,24 @@ void drawGenericMenu(const char* title, const char* options[], int selected, int
     // Теперь заголовок большой! | Now the title is large!
     drawBigTitle(title);                 // Рисуем заголовок | Draw title
     
-    for (int i = 0; i < count; i++) {    // Проходим по всем пунктам | Loop through all items
-        qz_canvas_set_cursor(20, 45 + (i * 20)); // Подняли пункты, чтобы влезли под большой заголовок | Raised items to fit under large title
-        if (i == selected) {             // Если выбран | If selected
-            qz_canvas_set_text_color(TFT_CYAN); // Голубой | Cyan
-            qz_canvas_print("> ");       // Стрелка | Arrow
-        } else {                         // Если нет | If not
-            qz_canvas_set_text_color(TFT_WHITE); // Белый | White
-            qz_canvas_print("  ");       // Пробелы | Spaces
-        }
-        qz_canvas_println(options[i]);   // Текст пункта | Item text
+    for (int i = 0; i < count; i++) {    
+    int text_x = 20;                  
+    int text_y = 45 + (i * 20);       
+    
+    qz_canvas_set_cursor(text_x, text_y); 
+    
+    if (i == selected) {
+        qz_canvas_set_text_color(TFT_CYAN); 
+        qz_canvas_print("  "); // Просто пробелы вместо стрелки (чтобы текст не смещался)
+        
+        // Рисуем рамку вокруг выбранного пункта
+        qz_canvas_draw_rect(15, text_y - 3, 210, 18, TFT_CYAN);
+    } else {
+        qz_canvas_set_text_color(TFT_WHITE); 
+        qz_canvas_print("  "); // Пробелы для выравнивания
     }
+    qz_canvas_println(options[i]);
+}
     
     // Обводка | Border
     qz_canvas_draw_rect(0, 0, 240, 135, TFT_CYAN);  // Внешняя | Outer

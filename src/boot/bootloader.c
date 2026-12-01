@@ -9,6 +9,7 @@
 #include "drivers/buttons/buttons.h"   // Для getButtonPress(), BUTTON_A/B/UP | For getButtonPress(), BUTTON_A/B/UP
 #include "os/os/os.h"                  // Для StandartBoot(), AdvancedOptionsBoot(), SecureBoot() | For StandartBoot(), AdvancedOptionsBoot(), SecureBoot()
 #include "m5_shim/m5_shim.h"           // Для qz_canvas_*, qz_delay, qz_esp_restart | For qz_canvas_*, qz_delay, qz_esp_restart
+#include "utils/Global_color/global_color.h"
 
 // ------------------------------------------------------------
 // boot_splash — красивая заставка при старте
@@ -20,11 +21,11 @@ void boot_splash(void) {
     qz_canvas_clear(TFT_BLACK); // Очищаем экран в черный | Clear screen to black
     
     // --- Крупная надпись BOOTING --- | --- Large BOOTING text ---
-    qz_canvas_set_text_color(TFT_CYAN);    // Голубой цвет текста | Cyan text color
+    qz_canvas_set_text_color(current_global_color);    // Голубой цвет текста | Cyan text color
     qz_canvas_set_text_size(3);            // Большой шрифт | Large font
     qz_canvas_set_cursor(40, 20);          // Позиция X=40, Y=20 | Position X=40, Y=20
     qz_canvas_println("BOOTING");          // Печатаем текст с переносом | Print text with newline
-    qz_canvas_draw_rect(0, 55, 240, 1, TFT_CYAN); // Рисуем линию под текстом | Draw line under text
+    qz_canvas_draw_rect(0, 55, 240, 1, current_global_color); // Рисуем линию под текстом | Draw line under text
     qz_canvas_push();                      // Отправляем на экран | Push to screen
     qz_delay(800);                         // Пауза 800 мс | Delay 800 ms
     
