@@ -2,6 +2,7 @@
 #include "drivers/display/display.h"
 #include "drivers/buttons/buttons.h"
 #include "settings.h"
+#include "utils/Global_color/global_color.h"
 
 void settings_menu() {
     const char* options[2] = {"Global Color", "Back"};
@@ -20,7 +21,9 @@ void settings_menu() {
             selected = (selected - 1 + count) % count;
         } else if (btn == BUTTON_A) {
             if (selected == 0);
-            
+            global_color_menu();
+            qz_canvas_clear(TFT_BLACK);
+            return;
         } else if (btn == BUTTON_A) {
             if (selected == 1) {
                 return;

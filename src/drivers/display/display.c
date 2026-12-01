@@ -6,6 +6,7 @@
 #include "display.h"                    // Свой заголовок | Own header
 #include <string.h>                     // Для strlen | For strlen
 #include "m5_shim/m5_shim.h"            // Для qz_canvas_*, TFT_* | For qz_canvas_*, TFT_*
+#include "utils/Global_color/global_color.h"
 
 // ------------------------------------------------------------
 // drawBigTitle — вспомогательная функция для красивого заголовка
@@ -26,7 +27,7 @@ static void drawBigTitle(const char* title) {
         char_width = 18;    // Ширина символа для шрифта 3 | Char width for font 3
     }
 
-    qz_canvas_set_text_color(TFT_CYAN);
+    qz_canvas_set_text_color(current_global_color);
     qz_canvas_set_text_size(font_size);
 
     // Считаем ширину текста | Calculate text width
@@ -60,11 +61,11 @@ void drawBootMenu(const char* options[], int selected, int count) {
     qz_canvas_set_cursor(text_x, text_y); 
     
     if (i == selected) {
-        qz_canvas_set_text_color(TFT_CYAN); 
+        qz_canvas_set_text_color(current_global_color); 
         qz_canvas_print("  "); // Просто пробелы вместо стрелки (чтобы текст не смещался)
         
         // Рисуем рамку вокруг выбранного пункта
-        qz_canvas_draw_rect(15, text_y - 3, 210, 18, TFT_CYAN);
+        qz_canvas_draw_rect(15, text_y - 3, 210, 18, current_global_color);
     } else {
         qz_canvas_set_text_color(TFT_WHITE); 
         qz_canvas_print("  "); // Пробелы для выравнивания
@@ -73,8 +74,8 @@ void drawBootMenu(const char* options[], int selected, int count) {
 }
     
     // Обводка | Border
-    qz_canvas_draw_rect(0, 0, 240, 135, TFT_CYAN);  // Внешняя рамка | Outer border
-    qz_canvas_draw_rect(1, 1, 238, 133, TFT_CYAN);  // Внутренняя рамка (толще) | Inner border (thicker)
+    qz_canvas_draw_rect(0, 0, 240, 135, current_global_color);  // Внешняя рамка | Outer border
+    qz_canvas_draw_rect(1, 1, 238, 133, current_global_color);  // Внутренняя рамка (толще) | Inner border (thicker)
     qz_canvas_push();                    // Отправляем на экран | Push to screen
 }
 
@@ -95,11 +96,11 @@ void drawGenericMenu(const char* title, const char* options[], int selected, int
     qz_canvas_set_cursor(text_x, text_y); 
     
     if (i == selected) {
-        qz_canvas_set_text_color(TFT_CYAN); 
+        qz_canvas_set_text_color(current_global_color); 
         qz_canvas_print("  "); // Просто пробелы вместо стрелки (чтобы текст не смещался)
         
         // Рисуем рамку вокруг выбранного пункта
-        qz_canvas_draw_rect(15, text_y - 3, 210, 18, TFT_CYAN);
+        qz_canvas_draw_rect(15, text_y - 3, 210, 18, current_global_color);
     } else {
         qz_canvas_set_text_color(TFT_WHITE); 
         qz_canvas_print("  "); // Пробелы для выравнивания
@@ -108,8 +109,8 @@ void drawGenericMenu(const char* title, const char* options[], int selected, int
 }
     
     // Обводка | Border
-    qz_canvas_draw_rect(0, 0, 240, 135, TFT_CYAN);  // Внешняя | Outer
-    qz_canvas_draw_rect(1, 1, 238, 133, TFT_CYAN);  // Внутренняя | Inner
+    qz_canvas_draw_rect(0, 0, 240, 135, current_global_color);  // Внешняя | Outer
+    qz_canvas_draw_rect(1, 1, 238, 133, current_global_color);  // Внутренняя | Inner
     qz_canvas_push();                    // На экран | To screen
 }
 
@@ -123,8 +124,8 @@ void printCentered(const char* text, uint16_t color) {
     qz_canvas_set_cursor(20, 50);        // Позиция X=20, Y=50 | Position X=20, Y=50
     qz_canvas_println(text);             // Печатаем текст | Print text
     
-    qz_canvas_draw_rect(0, 0, 240, 135, TFT_CYAN);  // Рамка | Border
-    qz_canvas_draw_rect(1, 1, 238, 133, TFT_CYAN);  // Рамка | Border
+    qz_canvas_draw_rect(0, 0, 240, 135, current_global_color);  // Рамка | Border
+    qz_canvas_draw_rect(1, 1, 238, 133, current_global_color);  // Рамка | Border
     qz_canvas_push();                    // На экран | To screen
 }
 

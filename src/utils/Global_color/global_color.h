@@ -22,7 +22,7 @@ extern uint16_t current_global_color;
 
 // Функция для смены цвета | Function to change color
 void set_global_color(uint16_t color);
-
+void global_color_menu();
 #ifdef __cplusplus
 }
 #endif
