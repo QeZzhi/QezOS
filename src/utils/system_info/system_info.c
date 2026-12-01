@@ -1,3 +1,9 @@
+/*
+ * Copyright (c) 2026 Emir (QeZzhi) - Qez Project
+ * File: settings.c
+ * Created: 2026-12-01 21:41
+ */
+
 // ============================================================
 // system_info.c — вывод информации о системе
 // system_info.c — system information output
@@ -7,7 +13,6 @@
 #include "m5_shim/m5_shim.h"                // Для qz_*, TFT_* | For qz_*, TFT_*
 #include "drivers/display/display.h"        // Для clear() | For clear()
 #include "drivers/buttons/buttons.h"        // Для getButtonPress, BUTTON_B | For getButtonPress, BUTTON_B
-#include "core/inc/asm_graphics.h"          // Для gfx_* (ассемблер) | For gfx_* (assembly)
 #include "stdbool.h"                        // Для bool, true | For bool, true
 
 // ------------------------------------------------------------

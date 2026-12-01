@@ -1,3 +1,9 @@
+/*
+ * Copyright (c) 2026 Emir (QeZzhi) - Qez Project
+ * File: settings.c
+ * Created: 2026-12-01 21:41
+ */
+
 // ============================================================
 // hardware_test.c — тест аппаратного обеспечения (экран, кнопки, звук, память)
 // hardware_test.c — hardware test (screen, buttons, sound, memory)
@@ -6,8 +12,7 @@
 #include "hardware_test.h"                              // Свой заголовок | Own header
 #include "m5_shim/m5_shim.h"                            // Для qz_*, TFT_* | For qz_*, TFT_*
 #include "drivers/display/display.h"                    // Для clear | For clear
-#include "drivers/buttons/buttons.h"                    // Для getButtonPress (не используется здесь) | For getButtonPress (not used here)
-#include "core/inc/asm_graphics.h"                      // Для gfx_* (ассемблер) | For gfx_* (assembly)
+#include "drivers/buttons/buttons.h"                    // Для getButtonPress (не используется здесь) | For getButtonPress (not used here)                   // Для gfx_* (ассемблер) | For gfx_* (assembly)
 #include "os/advanced/advanced.h"                       // Для runAdvancedOptionsMenu | For runAdvancedOptionsMenu
 #include "stdbool.h"                                    // Для bool, true, false | For bool, true, false
 #include <stdarg.h>                                     // Для va_list (printf) | For va_list (printf)

@@ -1,3 +1,9 @@
+/*
+ * Copyright (c) 2026 Emir (QeZzhi) - Qez Project
+ * File: settings.c
+ * Created: 2026-12-01 21:41
+ */
+
 // ============================================================
 // os.c — функции запуска режимов загрузки (Standard, Advanced, Secure)
 // os.c — boot mode launch functions (Standard, Advanced, Secure)

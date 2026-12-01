@@ -1,3 +1,9 @@
+/*
+ * Copyright (c) 2026 Emir (QeZzhi) - Qez Project
+ * File: settings.c
+ * Created: 2026-12-01 21:41
+ */
+
 // ============================================================
 // bootloader.h — заголовочный файл загрузчика QezOS
 // bootloader.h — QezOS bootloader header file

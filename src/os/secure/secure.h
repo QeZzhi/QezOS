@@ -1,3 +1,9 @@
+/*
+ * Copyright (c) 2026 Emir (QeZzhi) - Qez Project
+ * File: settings.c
+ * Created: 2026-12-01 21:41
+ */
+
 // ============================================================
 // secure.h — заголовочный файл безопасного меню (Secure Boot)
 // secure.h — header file for secure boot menu
